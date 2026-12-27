@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHUAYKIT CREATION — Interior &amp; Architectural Design Studio</title>
+  <meta name="description" content="CHUAYKIT CREATION provides interior, architectural and building systems design, cost estimates and bills of quantities (BOQ).">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=5">
+  <style>
+    /* Featured projects */
+    main { padding-top: var(--nav-height); }
+    .hero {
+      --edge: clamp(24px, 5vw, 104px);
+      --base: max(20px, env(safe-area-inset-bottom));
+      position: relative;
+      isolation: isolate;
+      height: calc(100vh - var(--nav-height));
+      height: calc(100dvh - var(--nav-height));
+      min-height: 260px;
+      overflow: hidden;
+      background: var(--navy-dark);
+      color: var(--text-on-dark);
+      touch-action: pan-y pinch-zoom;
+    }
+    .hero-frame, .hero::after {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+    }
+    .hero-frame { overflow: hidden; opacity: 0; }
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: var(--focus, center);
+    }
+    /* Keep the outgoing photo opaque under the next one throughout the fade. */
+    .hero-frame.previous { z-index: -3; opacity: 1; }
+    .hero-frame.current, .hero-frame.preview { opacity: 1; }
+    .hero-frame.fade { animation: photoFade 1s ease-in-out; }
+    @keyframes photoFade { from { opacity: 0; } to { opacity: 1; } }
+    .hero::after {
+      content: "";
+      z-index: -1;
+      background: linear-gradient(180deg, rgba(7, 19, 32, 0.14) 0%, transparent 26%, rgba(7, 19, 32, 0.08) 46%, rgba(7, 19, 32, 0.82) 100%);
+    }
+    .project-link {
+      position: absolute;
+      inset: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .hero.can-slide .project-link { cursor: grab; }
+    .hero.can-slide .caption { cursor: pointer; }
+    .hero.dragging .project-link, .hero.dragging .caption { cursor: grabbing; }
+    .caption {
+      position: absolute;
+      right: var(--edge);
+      bottom: calc(var(--base) + clamp(68px, 9.5vh, 118px));
+      max-width: calc(100% - 2 * var(--edge));
+      text-align: right;
+      text-shadow: 0 2px 24px rgba(7, 19, 32, 0.42);
+    }
+    .caption h1 {
+      color: inherit;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+      font-size: clamp(36px, min(5.3vw, 9vh), 104px);
+      font-weight: 700;
+      line-height: 1.06;
+      text-transform: uppercase;
+    }
+    .project-name {
+      display: block;
+      margin-top: 10px;
+      font-size: clamp(16px, 1.4vw, 22px);
+      line-height: 1.45;
+      color: rgba(248, 250, 252, 0.92);
+      text-wrap: balance;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 6px 0;
+      font: 500 13.5px/1.2 var(--font-heading);
+      letter-spacing: 0.04em;
+      color: var(--accent-light);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.45);
+      transition: color var(--transition), border-color var(--transition);
+    }
+    .hero-cta svg { transition: transform var(--transition); }
+    .project-link:is(:hover, :focus-visible) .hero-cta {
+      color: var(--text-on-dark);
+      border-bottom-color: var(--text-on-dark);
+    }
+    .project-link:is(:hover, :focus-visible) .hero-cta svg { transform: translate(2px, -2px); }
+    .caption.enter { animation: reveal .6s var(--ease); }
+    @keyframes reveal {
+      from { opacity: 0.1; transform: translateY(12px); }
+    }
+    .controls {
+      position: absolute;
+      bottom: var(--base);
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .controls .hero-arrow:not([hidden]) {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: var(--text-on-dark);
+      background: rgba(7, 19, 32, 0.36);
+      border: 1px solid rgba(248, 250, 252, 0.24);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      pointer-events: auto;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
+    }
+    .controls .hero-arrow:hover {
+      background: rgba(56, 189, 248, 0.25);
+      border-color: var(--accent-light);
+    }
+    .controls .hero-arrow svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; }
+    .dots:not([hidden]) {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      max-width: calc(100% - 120px);
+      overflow-x: auto;
+      scrollbar-width: none;
+      pointer-events: auto;
+      touch-action: pan-x;
+      padding: 0 8px;
+      height: 36px;
+      border-radius: 999px;
+      background: rgba(7, 19, 32, 0.32);
+      border: 1px solid rgba(248, 250, 252, 0.16);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .hero-empty:not([hidden]) { display: grid; height: 100%; place-items: center; color: var(--text-on-dark-muted); }
+    .caption h1.project-title { font-size: clamp(23px, min(4.2vw, 7vh), 76px); overflow-wrap: anywhere; }
+    .dots button {
+      flex: none;
+      display: grid;
+      place-items: center;
+      height: 34px;
+      width: 24px;
+      color: white;
+      pointer-events: auto;
+    }
+    .dots button::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(248, 250, 252, 0.45);
+      transition: width var(--transition), background var(--transition);
+    }
+    .dots button:hover::after { background: rgba(248, 250, 252, 0.85); }
+    .dots button[aria-current] { width: 32px; }
+    .dots button[aria-current]::after {
+      width: 22px;
+      background: var(--accent-light);
+    }
+    .hero :focus-visible { outline: 2px solid var(--accent-light); outline-offset: 3px; }
+    .hero .project-link:focus-visible { outline-offset: -5px; }
+    @media (max-width: 640px) {
+      .hero-photo { transform: scale(var(--mobile-zoom, 1)); transform-origin: var(--mobile-origin, center); }
+      .caption h1 { font-size: clamp(32px, 9.4vw, 52px); }
+      .project-name { font-size: 15px; }
+      .hero-cta { margin-top: 12px; font-size: 13px; }
+      .controls .hero-arrow { display: none !important; }
+      .dots:not([hidden]) { max-width: calc(100% - 32px); }
+      .hero::after { background: linear-gradient(transparent 32%, rgba(7, 19, 32, 0.86)); }
+    }
+    @media (max-height: 480px) {
+      .hero { --base: 8px; }
+      .caption { bottom: 58px; }
+      .caption h1 { font-size: clamp(24px, 7vh, 34px); }
+      .project-name { margin-top: 4px; font-size: 14px; }
+      .hero-cta { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero *, .hero-frame.fade, .caption.enter { transition: none; animation: none; }
+    }
+
+    /* Project details stay on the home page. */
+    body:has(dialog[open]) { overflow: hidden; }
+    dialog {
+      margin: auto;
+      border: 0;
+      color: var(--text-main);
+      background: var(--bg-white);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    dialog::backdrop {
+      background: rgba(7, 19, 32, 0.8);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .project-detail { width: min(960px, 94vw); max-width: none; max-height: none; }
+    .detail-scroll { max-height: 90vh; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; }
+    .dialog-button {
+      position: absolute;
+      right: 16px;
+      top: 16px;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      color: var(--navy-dark);
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      border-radius: 50%;
+      transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+    }
+    .dialog-button:hover {
+      background: var(--navy-dark);
+      color: var(--text-on-dark);
+      border-color: var(--navy-dark);
+    }
+    .dialog-button svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; }
+    .detail-cover, .detail-gallery button { display: block; width: 100%; overflow: hidden; cursor: zoom-in; background: var(--surface-tonal); }
+    .detail-cover img, .detail-gallery img { width: 100%; object-fit: cover; transition: transform 0.5s var(--ease); }
+    .detail-cover:hover img, .detail-gallery button:hover img { transform: scale(1.03); }
+    .detail-cover img { height: min(44vh, 440px); }
+    .detail-body { padding: clamp(22px, 3vw, 40px); }
+    .detail-category {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent-blue);
+      font: 600 12.5px/1.2 var(--font-heading);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .detail-category::before { content: ""; width: 20px; height: 2px; background: currentColor; }
+    .detail-body h2 { font-size: clamp(23px, 3vw, 34px); margin-top: 10px; color: var(--navy-dark); }
+    .detail-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 40px;
+      margin-top: 22px;
+      padding: 16px 0;
+      border-block: 1px solid var(--border);
+    }
+    .detail-meta dt { color: var(--text-subtle); font-size: 12.5px; }
+    .detail-meta dd { font-weight: 600; color: var(--navy-dark); }
+    .detail-body h3 { font-size: 17px; font-weight: 600; margin: 26px 0 10px; color: var(--navy-dark); }
+    .detail-body p { color: var(--text-muted); line-height: 1.8; }
+    .detail-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .detail-gallery img { aspect-ratio: 3 / 2; }
+    .photo-viewer {
+      width: 100%;
+      max-width: none;
+      height: 100%;
+      max-height: none;
+      background: var(--navy-deep);
+      color: var(--text-on-dark);
+      touch-action: pan-y pinch-zoom;
+    }
+    .photo-viewer .dialog-button {
+      background: rgba(248, 250, 252, 0.12);
+      border-color: rgba(248, 250, 252, 0.24);
+      color: var(--text-on-dark);
+      backdrop-filter: blur(8px);
+    }
+    .photo-viewer .dialog-button:hover {
+      background: var(--bg-white);
+      border-color: var(--bg-white);
+      color: var(--navy-dark);
+    }
+    .photo-viewer[open] { display: grid; grid-template-rows: 76px minmax(0, 1fr) auto; }
+    .photo-viewer .photo-count {
+      align-self: center;
+      padding-inline: 24px;
+      font: 500 14px/1 var(--font-heading);
+      color: var(--text-on-dark-muted);
+    }
+    .photo-viewer img { width: 100%; height: 100%; object-fit: contain; }
+    .photo-viewer .photo-caption { text-align: center; padding: 20px 24px; color: var(--text-on-dark); }
+    .photo-viewer .prev, .photo-viewer .next { top: calc(50% - 21px); }
+    .photo-viewer .prev { left: 16px; }
+    @media (max-width: 640px) {
+      .detail-gallery { grid-template-columns: repeat(2, 1fr); }
+      .detail-cover img { height: 30vh; }
+      .detail-meta { gap: 10px 22px; }
+      .photo-viewer .prev, .photo-viewer .next { top: 16px; }
+      .photo-viewer .prev { left: auto; right: 122px; }
+      .photo-viewer .next { right: 69px; }
+    }
+  </style>
+</head>
+<body data-page="index">
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="CHUAYKIT CREATION Home">
+        <img src="LOGO07.png" width="818" height="729" alt="CHUAYKIT CREATION logo" class="brand-logo" onerror="this.hidden = true">
+        <div class="brand-text">
+          <span class="brand-name">CHUAYKIT CREATION</span>
+          <span class="brand-tagline">INTERIOR &amp; ARCHITECTURE</span>
+        </div>
+      </a>
+
+      <div class="nav-right">
+        <nav aria-label="Main navigation">
+          <ul class="nav-menu" id="navMenu">
+            <li><a href="#home" class="nav-link active" aria-current="page" data-section="home">Home</a></li>
+            <li><a href="about.html" class="nav-link" data-section="about">About</a></li>
+            <li><a href="works.html" class="nav-link" data-section="work">Projects</a></li>
+            <li><a href="contact.html" class="nav-link" data-section="contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button class="hamburger" id="hamburgerBtn" aria-controls="navMenu" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-label="Featured projects">
+      <p class="hero-empty" hidden></p>
+      <a class="project-link" aria-haspopup="dialog" aria-controls="projectDetail" draggable="false">
+        <div class="caption">
+          <h1></h1>
+          <span class="project-name"></span>
+          <span class="hero-cta">
+            <span>View project details</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M9 5h10v10"/></svg>
+          </span>
+        </div>
+      </a>
+      <div class="controls">
+        <button type="button" class="hero-arrow hero-prev" hidden aria-label="Previous slide">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+        </button>
+        <div class="dots" role="group" aria-label="Choose slide"></div>
+        <button type="button" class="hero-arrow hero-next" hidden aria-label="Next slide">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="projectDetail" class="project-detail" aria-labelledby="projectTitle">
+    <button type="button" class="dialog-button close" autofocus aria-label="Close project details">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+    </button>
+    <div class="detail-scroll">
+      <button type="button" class="detail-cover" aria-label="Click to view full-size cover image"><img alt=""></button>
+      <div class="detail-body">
+        <span class="detail-category"></span>
+        <h2 id="projectTitle"></h2>
+        <dl class="detail-meta">
+          <div><dt>Location</dt><dd data-field="location"></dd></div>
+          <div><dt>Year</dt><dd data-field="year"></dd></div>
+          <div><dt>Area</dt><dd data-field="area"></dd></div>
+        </dl>
+        <h3>Design Concept</h3>
+        <p data-field="concept"></p>
+        <div class="gallery-section">
+          <h3>Gallery</h3>
+          <div class="detail-gallery"></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="photoViewer" class="photo-viewer" aria-label="Full-size image viewer">
+    <button type="button" class="dialog-button close" autofocus aria-label="Close full-size image">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+    </button>
+    <span class="photo-count"></span>
+    <button type="button" class="dialog-button prev" aria-label="Previous image">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg>
+    </button>
+    <img alt="">
+    <button type="button" class="dialog-button next" aria-label="Next image">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>
+    </button>
+    <p class="photo-caption" aria-live="polite"></p>
+  </dialog>
+
+  <script src="i18n.js?v=5"></script>
+  <script src="site.js?v=5"></script>
+  <script>
+  // Increment ?v= after editing projects-data.js so browsers pick up the latest data.
+  const projectData = document.createElement('script');
+  projectData.src = 'projects-data.js?v=1';
+  projectData.onload = initHome;
+  projectData.onerror = () => {
+    const message = document.querySelector('.hero-empty');
+    message.hidden = false;
+    message.textContent = 'Could not load projects. Please check projects-data.js.';
+  };
+  document.head.append(projectData);
+
+  function initHome() {
+    const menu = document.getElementById('navMenu');
+    menu.addEventListener('menuchange', schedule);
+    const hero = document.querySelector('.hero');
+    const projectLink = hero.querySelector('.project-link');
+    const caption = hero.querySelector('.caption');
+    const title = caption.querySelector('h1');
+    const nameLabel = caption.querySelector('.project-name');
+    const dots = hero.querySelector('.dots');
+    const heroPrev = hero.querySelector('.hero-prev');
+    const heroNext = hero.querySelector('.hero-next');
+    const detail = document.getElementById('projectDetail');
+    const viewer = document.getElementById('photoViewer');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const projectsById = new Map(PROJECTS_DATA.map(project => [project.id, project]));
+    const ids = new Set(HERO_PROJECT_IDS.map(id => String(id).trim().toUpperCase()));
+    const slides = Array.from(ids, id => projectsById.get(id))
+      .filter(project => project?.cover)
+      .map(project => ({ project }));
+    const empty = hero.querySelector('.hero-empty');
+    empty.hidden = slides.length > 0;
+    projectLink.hidden = slides.length === 0;
+    dots.hidden = slides.length < 2;
+    heroPrev.hidden = slides.length < 2;
+    heroNext.hidden = slides.length < 2;
+    hero.classList.toggle('can-slide', slides.length > 1);
+    heroPrev.addEventListener('click', () => slideTo(current - 1));
+    heroNext.addEventListener('click', () => slideTo(current + 1));
+    const slideIntervalMs = 6000;
+    let current = 0;
+    let timer;
+    let drag = null;
+    let suppressClick = false;
+    let movement = [];
+
+    slides.forEach((slide, i) => {
+      const settings = slide.project.hero || {};
+      slide.frame = document.createElement('div');
+      slide.frame.className = 'hero-frame';
+      slide.image = new Image();
+      slide.image.className = 'hero-photo';
+      slide.image.alt = '';
+      slide.image.fetchPriority = i === 0 ? 'high' : 'low';
+      slide.image.src = slide.project.cover;
+      slide.image.style.setProperty('--focus', settings.focus || 'center');
+      if (settings.mobileZoom) slide.image.style.setProperty('--mobile-zoom', settings.mobileZoom);
+      if (settings.mobileOrigin) slide.image.style.setProperty('--mobile-origin', settings.mobileOrigin);
+      slide.frame.append(slide.image);
+      hero.insertBefore(slide.frame, projectLink);
+      slide.dot = document.createElement('button');
+      slide.dot.type = 'button';
+      slide.dot.addEventListener('click', () => slideTo(i));
+      dots.append(slide.dot);
+    });
+
+    function schedule() {
+      clearTimeout(timer);
+      caption.setAttribute('aria-live', reducedMotion.matches ? 'polite' : 'off');
+      if (slides.length > 1 && !drag && !detail.open && !reducedMotion.matches && !document.hidden && !menu.classList.contains('open') &&
+          !projectLink.matches(':focus-visible')) {
+        timer = setTimeout(() => show(current + 1), slideIntervalMs);
+      }
+    }
+
+    function show(index, fade = true) {
+      if (!slides.length) return;
+      const previous = current;
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        slide.frame.classList.toggle('previous', i === previous && previous !== current);
+        slide.frame.classList.toggle('current', i === current);
+        slide.frame.classList.toggle('fade', fade && i === current && previous !== current);
+        if (i === current) slide.dot.setAttribute('aria-current', 'true');
+        else slide.dot.removeAttribute('aria-current');
+      });
+      const slide = slides[current];
+      if (dots.scrollWidth > dots.clientWidth) {
+        dots.scrollLeft = slide.dot.offsetLeft - dots.offsetLeft + (slide.dot.offsetWidth - dots.clientWidth) / 2;
+      }
+      projectLink.href = '#' + slide.project.id;
+      const heading = slide.project.hero?.en;
+      const name = I18N.localizeField(slide.project, 'title');
+      title.textContent = heading || name;
+      title.classList.toggle('project-title', !heading);
+      nameLabel.textContent = heading ? name : I18N.localizeCategory(slide.project.category);
+      caption.classList.add('enter');
+      schedule();
+    }
+
+    function initializeSlides() {
+      empty.textContent = 'No featured projects yet.';
+      slides.forEach((slide, i) => {
+        slide.dot.setAttribute('aria-label', I18N.t('hero.dotAria', { n: i + 1 }) + ' — ' + I18N.localizeField(slide.project, 'title'));
+      });
+      show(current);
+    }
+
+    caption.addEventListener('animationend', () => caption.classList.remove('enter'));
+    projectLink.addEventListener('focus', schedule);
+    projectLink.addEventListener('blur', schedule);
+    reducedMotion.addEventListener('change', schedule);
+    document.addEventListener('visibilitychange', schedule);
+    document.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (detail.open) {
+        if (viewer.open && event.key === 'ArrowLeft') showPhoto(photoIndex - 1);
+        if (viewer.open && event.key === 'ArrowRight') showPhoto(photoIndex + 1);
+        return;
+      }
+      if (menu.classList.contains('open')) return;
+      if (event.key === 'ArrowLeft') slideTo(current - 1);
+      if (event.key === 'ArrowRight') slideTo(current + 1);
+    });
+
+    // Manual navigation moves two adjacent frames. Autoplay keeps the crossfade.
+    const frameAt = index => slides[(index + slides.length) % slides.length].frame;
+    const translate = fraction => 'translateX(' + (fraction * 100) + '%)';
+
+    function stopMovement() {
+      movement.forEach(animation => animation.cancel());
+      movement = [];
+      frameAt(current).classList.remove('fade');
+    }
+
+    function slideTo(index, offset = 0, commit = true) {
+      if (slides.length < 2 || drag || index === current) return;
+      stopMovement();
+      const step = Math.sign(index - current);
+      const outgoing = frameAt(current);
+      const incoming = frameAt(index);
+      if (commit) show(index, false);
+      else schedule();
+      if (reducedMotion.matches) return;
+      const end = commit ? -step : 0;
+      const timing = {
+        duration: 200 + Math.abs(end - offset) * 240,
+        easing: 'cubic-bezier(.22,.72,.22,1)'
+      };
+      movement = [outgoing, incoming].map((frame, i) => frame.animate([
+        { transform: translate(offset + i * step), opacity: 1 },
+        { transform: translate(end + i * step), opacity: 1 }
+      ], timing));
+    }
+
+    projectLink.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0 || event.ctrlKey || event.metaKey) return;
+      suppressClick = false;
+      if (slides.length < 2 || menu.classList.contains('open')) return;
+      clearTimeout(timer);
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp, offset: 0 };
+      projectLink.setPointerCapture(event.pointerId);
+    });
+
+    projectLink.addEventListener('pointermove', event => {
+      if (event.pointerId !== drag?.id) return;
+      const dx = event.clientX - drag.x;
+      if (!drag.neighbor) {
+        if (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(event.clientY - drag.y)) return;
+        stopMovement();
+        suppressClick = true;
+        hero.classList.add('dragging');
+        caption.classList.remove('enter');
+      }
+      const step = dx < 0 ? 1 : -1;
+      if (step !== drag.step) {
+        drag.neighbor?.classList.remove('preview');
+        if (drag.neighbor) drag.neighbor.style.transform = '';
+        drag.step = step;
+        drag.neighbor = frameAt(current + step);
+        drag.neighbor.classList.add('preview');
+      }
+      drag.offset = Math.max(-1, Math.min(1, dx / hero.clientWidth));
+      if (!reducedMotion.matches) {
+        frameAt(current).style.transform = translate(drag.offset);
+        drag.neighbor.style.transform = translate(drag.offset + step);
+        caption.style.opacity = Math.max(0, 1 - Math.abs(drag.offset) * 3);
+      }
+    });
+
+    function finishDrag(event) {
+      if (event.pointerId !== drag?.id) return;
+      const { neighbor, step, offset, time } = drag;
+      drag = null;
+      if (!neighbor) {
+        schedule();
+        return;
+      }
+      hero.classList.remove('dragging');
+      frameAt(current).style.transform = '';
+      neighbor.style.transform = '';
+      neighbor.classList.remove('preview');
+      caption.style.opacity = '';
+      const distance = Math.abs(offset) * hero.clientWidth;
+      const flick = distance > 28 && distance / Math.max(1, event.timeStamp - time) > .45;
+      const commit = event.type === 'pointerup' && (distance >= Math.min(120, hero.clientWidth * .2) || flick);
+      slideTo(current + step, offset, commit);
+    }
+    projectLink.addEventListener('pointerup', finishDrag);
+    projectLink.addEventListener('pointercancel', finishDrag);
+    projectLink.addEventListener('lostpointercapture', finishDrag);
+
+    // Group touchpad momentum into one move per gesture.
+    let wheelDistance = 0;
+    let lastWheel = -Infinity;
+    let wheelMoved = false;
+    projectLink.addEventListener('wheel', event => {
+      if (slides.length < 2 || drag || event.ctrlKey || menu.classList.contains('open')) return;
+      const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+      if (!horizontal && document.documentElement.scrollHeight > window.innerHeight) return;
+      event.preventDefault();
+      const delta = (horizontal ? event.deltaX : event.deltaY) * (event.deltaMode ? 20 : 1);
+      if (event.timeStamp - lastWheel > 160 || delta * wheelDistance < 0) {
+        wheelDistance = 0;
+        wheelMoved = false;
+      }
+      lastWheel = event.timeStamp;
+      wheelDistance += delta;
+      if (!wheelMoved && Math.abs(wheelDistance) >= 40) {
+        wheelMoved = true;
+        slideTo(current + Math.sign(wheelDistance));
+      }
+    }, { passive: false });
+
+    function onSwipe(element, move) {
+      let startTouch;
+      element.addEventListener('touchstart', event => {
+        startTouch = event.touches.length === 1 ? event.touches[0] : null;
+      }, { passive: true });
+      element.addEventListener('touchend', event => {
+        if (!startTouch) return;
+        const end = event.changedTouches[0];
+        const dx = end.clientX - startTouch.clientX;
+        const dy = end.clientY - startTouch.clientY;
+        if (Math.abs(dx) > Math.max(48, Math.abs(dy) * 1.5)) {
+          if (event.cancelable) event.preventDefault();
+          move(dx < 0 ? 1 : -1);
+        }
+        startTouch = null;
+      }, { passive: false });
+    }
+
+    let photos = [];
+    let photoIndex = 0;
+    onSwipe(viewer, step => showPhoto(photoIndex + step));
+
+    function showPhoto(index) {
+      photoIndex = (index + photos.length) % photos.length;
+      const photo = photos[photoIndex];
+      const image = viewer.querySelector('img');
+      image.src = photo.src;
+      image.alt = photo.caption;
+      viewer.querySelector('.photo-count').textContent = (photoIndex + 1) + ' / ' + photos.length;
+      viewer.querySelector('.photo-caption').textContent = photo.caption;
+      if (!viewer.open) viewer.showModal();
+    }
+
+    viewer.querySelector('.close').addEventListener('click', () => viewer.close());
+    viewer.querySelector('.prev').addEventListener('click', () => showPhoto(photoIndex - 1));
+    viewer.querySelector('.next').addEventListener('click', () => showPhoto(photoIndex + 1));
+    detail.querySelector('.detail-cover').addEventListener('click', () => showPhoto(0));
+
+    function renderProject(project) {
+      const name = I18N.localizeField(project, 'title');
+      detail.querySelector('#projectTitle').textContent = name;
+      detail.querySelector('.detail-category').textContent = I18N.localizeCategory(project.category);
+      detail.querySelectorAll('[data-field]').forEach(node => {
+        node.textContent = I18N.localizeField(project, node.dataset.field);
+      });
+      const cover = detail.querySelector('.detail-cover img');
+      cover.src = project.cover;
+      cover.alt = name;
+      photos = [{ src: project.cover, caption: name + I18N.t('modal.coverSuffix') }];
+      const gallery = detail.querySelector('.detail-gallery');
+      gallery.replaceChildren();
+      for (const item of project.gallery || []) {
+        const caption = I18N.localizeCaption(item, project) || name;
+        const index = photos.push({ src: item.src, caption }) - 1;
+        const thumb = document.createElement('button');
+        thumb.type = 'button';
+        thumb.setAttribute('aria-label', I18N.t('modal.galleryAria', { caption }));
+        const image = new Image();
+        image.alt = caption;
+        image.loading = 'lazy';
+        image.src = item.src;
+        thumb.append(image);
+        thumb.addEventListener('click', () => showPhoto(index));
+        gallery.append(thumb);
+      }
+      detail.querySelector('.gallery-section').hidden = photos.length === 1;
+      viewer.querySelectorAll('.prev, .next').forEach(button => {
+        button.hidden = photos.length === 1;
+      });
+    }
+
+    // A project URL is a fragment of this page. Back returns to the same slide.
+    function syncProject() {
+      const index = slides.findIndex(slide => slide.project.id === location.hash.slice(1));
+      if (viewer.open) viewer.close();
+      if (index === -1) {
+        if (detail.open) detail.close();
+        schedule();
+        return;
+      }
+      if (current !== index) show(index);
+      renderProject(slides[index].project);
+      if (!detail.open) detail.showModal();
+      detail.querySelector('.detail-scroll').scrollTop = 0;
+      clearTimeout(timer);
+    }
+
+    projectLink.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (menu.classList.contains('open') || (suppressClick && event.detail !== 0)) return;
+      history.pushState({ fromHero: true }, '', projectLink.hash);
+      syncProject();
+    });
+
+    function closeProject() {
+      if (history.state?.fromHero) {
+        history.back();
+      } else {
+        // Direct visit or new tab: close in place without leaving the home page.
+        history.replaceState(null, '', location.href.split('#')[0]);
+        syncProject();
+      }
+    }
+    detail.querySelector('.close').addEventListener('click', closeProject);
+    detail.addEventListener('cancel', event => {
+      event.preventDefault();
+      closeProject();
+    });
+    detail.addEventListener('click', event => {
+      if (event.target === detail) closeProject();
+    });
+    window.addEventListener('popstate', syncProject);
+
+    initializeSlides();
+    syncProject();
+  }
+  </script>
+</body>
+</html>

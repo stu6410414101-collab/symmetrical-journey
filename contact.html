@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | CHUAYKIT CREATION</title>
+  <meta name="description" content="We design interiors, buildings and building systems, and prepare cost estimates and bills of quantities (BOQ) for your project.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=5">
+  <style>
+    /* Contact — Unified Navy & Slate System */
+    body {
+      color-scheme: dark;
+      background: var(--navy-dark);
+      color: var(--text-on-dark);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+    :focus-visible { outline-color: var(--accent-light); }
+    main { padding-top: var(--nav-height); flex: 1; display: grid; align-items: center; }
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(470px, 1.1fr) 1fr;
+      gap: clamp(24px, 4vw, 64px);
+      padding-block: clamp(12px, 8vh - 44px, 60px);
+    }
+    .contact-copy { align-self: center; min-width: 0; }
+    .studio-name {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font: 600 12px/1.5 var(--font-heading);
+      letter-spacing: 0.18em;
+      color: var(--accent-light);
+    }
+    .studio-name::before { content: ""; height: 2px; width: 32px; background: currentColor; }
+    h1 {
+      font-weight: 600;
+      letter-spacing: -0.032em;
+      font-size: clamp(36px, 6vh, 60px);
+      line-height: 1.2;
+      margin: 6px 0 8px;
+      color: inherit;
+    }
+    .intro { color: var(--text-on-dark-muted); text-wrap: pretty; line-height: 1.55; }
+    .contact-hint { margin-top: 8px; font-size: 16px; line-height: 1.5; font-weight: 600; }
+    .contact-links { list-style: none; margin: 10px 0 16px; border-top: 1px solid var(--border-dark); }
+    .contact-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) 140px;
+      column-gap: 12px;
+      align-items: center;
+      padding: clamp(6px, 2vh - 8px, 15px) 4px;
+      border-bottom: 1px solid var(--border-dark);
+      transition: background var(--transition);
+    }
+    .contact-row:is(:hover, :focus-within) { background: var(--navy-mid); }
+    .contact-details { display: contents; }
+    .contact-row-icon {
+      display: grid;
+      grid-area: 1 / 1 / 4 / 2;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background: var(--channel-color);
+      color: var(--bg-white);
+      transition: transform var(--transition);
+    }
+    .phone { --channel-color: #1675df; --action-color: #095fbd; }
+    .line { --channel-color: #06c755; --action-color: #00783c; }
+    .email { --channel-color: #e0483d; --action-color: #be362b; }
+    .contact-row-label { grid-area: 1 / 2; font-size: 14px; line-height: 1.35; color: var(--text-on-dark-muted); }
+    .contact-row-value {
+      grid-area: 2 / 2;
+      font: 600 20px/1.45 var(--font-heading);
+      letter-spacing: -0.01em;
+      overflow-wrap: anywhere;
+    }
+    .email .contact-row-value { font-size: clamp(16px, 1.45vw, 18px); }
+    .contact-action {
+      display: grid;
+      grid-area: 1 / 3 / 4 / 4;
+      place-items: center;
+      min-height: 48px;
+      padding: 9px 10px;
+      background: var(--action-color);
+      color: var(--bg-white);
+      font-size: 17px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+    }
+    /* Extend the main link across the row, leaving the secondary controls independent. */
+    .contact-action::after { content: ""; position: absolute; inset: 0; }
+    .contact-action:is(:hover, :focus-visible) { box-shadow: var(--shadow-md); }
+    .contact-row:has(.contact-action:is(:hover, :focus-visible)) .contact-row-icon { transform: scale(1.05); }
+    .contact-options {
+      grid-area: 3 / 2;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 16px;
+      margin-block: -5px;
+    }
+    .contact-options :is(button, a) {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent-light);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .contact-options :is(button, a):hover { color: var(--text-on-dark); }
+    .contact-options [hidden] { display: none; }
+    .copy-status:not(:empty) {
+      position: fixed;
+      z-index: 950;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: calc(100% - 24px);
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--navy-soft);
+      border: 1px solid var(--border-dark);
+      color: var(--text-on-dark);
+      box-shadow: var(--shadow-md);
+      overflow-wrap: anywhere;
+      pointer-events: none;
+    }
+    .office {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 16px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text-on-dark-muted);
+      padding: 12px 16px;
+      background: var(--navy-mid);
+      border-left: 2px solid var(--accent-light);
+    }
+    address { font-style: normal; }
+    .office strong { display: block; color: var(--text-on-dark); font-weight: 600; margin-bottom: 4px; }
+    .office-hours { white-space: nowrap; }
+    .contact-photo {
+      position: relative;
+      background: var(--navy-dark);
+      overflow: hidden;
+    }
+    .contact-photo > img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 54% center;
+    }
+    .contact-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 60%, rgba(7, 19, 32, 0.36) 100%);
+      pointer-events: none;
+    }
+    .page-end {
+      border-top: 1px solid var(--border-dark);
+      background: var(--navy-deep);
+    }
+    .page-end .container, .policy-links { display: flex; flex-wrap: wrap; gap: 0 20px; align-items: center; }
+    .page-end .container {
+      justify-content: space-between;
+      padding-block: clamp(5px, 2vh - 9px, 16px);
+      color: var(--text-on-dark-muted);
+      font-size: 13.5px;
+    }
+    .policy-links button {
+      font-size: inherit;
+      color: var(--text-on-dark);
+      padding-block: 6px;
+      transition: color var(--transition);
+    }
+    .policy-links button:hover {
+      color: var(--accent-light);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    dialog {
+      position: relative;
+      max-width: min(640px, 92vw);
+      max-height: 85dvh;
+      padding: clamp(26px, 4vw, 44px);
+      margin: auto;
+      background: var(--navy-mid);
+      color: var(--text-on-dark);
+      border: 1px solid var(--border-dark);
+      box-shadow: var(--shadow-lg);
+      overscroll-behavior: contain;
+    }
+    dialog::backdrop {
+      background: rgba(7, 19, 32, 0.8);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    dialog h2 { font-size: 24px; margin-right: 48px; color: inherit; }
+    dialog p { margin-top: 16px; color: var(--text-on-dark-muted); line-height: 1.8; }
+    .line-qr {
+      position: fixed;
+      inset: 0;
+      width: 400px;
+      padding: clamp(18px, 5vw, 32px);
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+    .line-qr h2 { margin: 0; }
+    .line-qr img { width: min(259px, 100%); height: auto; margin: 12px auto; background: var(--bg-white); }
+    .line-qr p { margin: 0 0 18px; text-wrap: balance; }
+    .line-qr button {
+      width: 100%;
+      min-height: 48px;
+      background: var(--accent-light);
+      color: var(--navy-deep);
+      border-radius: var(--radius-sm);
+      font-size: 17px;
+      font-weight: 600;
+    }
+    .policy-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--navy-dark);
+      border: 1px solid var(--border-dark);
+      color: var(--text-on-dark);
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+    }
+    .policy-close:hover {
+      background: var(--navy-soft);
+      border-color: var(--accent-light);
+    }
+    .policy-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; }
+    @media (max-height: 810px), (max-width: 550px) {
+      .contact-row-label { display: none; }
+      .contact-links { margin: 8px 0 12px; }
+      .office { padding: 10px 12px; }
+    }
+    @media (max-width: 960px) {
+      .page-end .container { flex-direction: column-reverse; text-align: center; font-size: 12.5px; line-height: 1.4; }
+      .policy-links button { font-size: 14px; }
+      .office-hours { display: flex; gap: 8px; }
+      .office-hours strong { margin: 0; }
+    }
+    /* Use the photograph as a heading on narrow screens instead of a separate row. */
+    @media (max-width: 760px) {
+      .contact-layout {
+        align-self: stretch;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 1fr;
+        gap: 0;
+        padding-block: 0 12px;
+      }
+      .contact-copy { display: contents; }
+      .contact-heading, .contact-photo { grid-area: 1 / 1; margin-inline: calc(-1 * var(--page-inset)); }
+      .contact-photo::after { background: linear-gradient(90deg, rgba(7,19,32,.88), rgba(7,19,32,.2)); }
+      .contact-heading {
+        align-self: center;
+        z-index: 1;
+        padding: clamp(12px, 8vh - 50px, 60px) var(--page-inset);
+      }
+      h1 { margin: 4px 0 0; font-size: 34px; }
+      .intro { margin-top: 12px; }
+    }
+    @media (max-width: 550px) {
+      .intro { font-size: 15px; }
+      .contact-row { grid-template-columns: 36px 1fr 126px; gap: 6px 10px; padding-inline: 0; }
+      .contact-row-icon { grid-area: 1 / 1; width: 36px; height: 36px; }
+      .contact-row-icon svg { max-width: 80%; }
+      .contact-row-value { grid-area: 1 / 2 / 2 / -1; }
+      .contact-action { grid-area: 2 / 1 / 3 / 3; padding: 6px; min-height: 44px; }
+      .contact-options { grid-area: 2 / 3; justify-content: center; margin: 0; }
+      .contact-options .gmail { display: none; }
+      .office { font-size: 14px; gap: 4px; }
+    }
+    @media (max-height: 740px), (max-width: 550px) and (max-height: 839px) {
+      .studio-name { display: none; }
+      h1 { margin-top: 0; }
+      .contact-hint { margin-top: 4px; }
+      .office { line-height: 1.4; }
+    }
+    @media (max-width: 760px) and (max-height: 740px), (max-width: 550px) and (max-height: 839px) {
+      .contact-heading { padding-block: 9px; }
+      h1 { font-size: 29px; }
+      .intro { margin-top: 8px; font-size: 14px; line-height: 1.4; }
+      .contact-hint { font-size: 15px; }
+      .contact-row { padding-block: 4px; row-gap: 3px; }
+    }
+    /* Keep the contact channels and office details in view on short phones. */
+    @media (max-width: 550px) and (max-height: 765px), (max-width: 350px) and (max-height: 850px) {
+      .intro { display: none; }
+      .contact-hint { margin-top: 8px; }
+    }
+    @media (max-height: 660px) {
+      .contact-hint { display: none; }
+      .contact-layout { padding-block: 0; }
+      .contact-links { margin-block: 6px; }
+      .office { padding-block: 7px; }
+    }
+    @media (max-width: 350px) {
+      .email .contact-row-value { font-size: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .contact-row, .contact-row-icon, .policy-close { transition: none; }
+    }
+  </style>
+</head>
+<body data-page="contact">
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="CHUAYKIT CREATION Home">
+        <img src="LOGO07.png" width="818" height="729" alt="CHUAYKIT CREATION logo" class="brand-logo" onerror="this.hidden = true">
+        <div class="brand-text">
+          <span class="brand-name">CHUAYKIT CREATION</span>
+          <span class="brand-tagline">INTERIOR &amp; ARCHITECTURE</span>
+        </div>
+      </a>
+
+      <div class="nav-right">
+        <nav aria-label="Main navigation">
+          <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html" class="nav-link" data-section="home">Home</a></li>
+            <li><a href="about.html" class="nav-link" data-section="about">About</a></li>
+            <li><a href="works.html" class="nav-link" data-section="work">Projects</a></li>
+            <li><a href="contact.html" class="nav-link active" aria-current="page" data-section="contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button class="hamburger" id="hamburgerBtn" aria-controls="navMenu" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contact">
+    <div class="container contact-layout">
+      <div class="contact-copy">
+        <div class="contact-heading">
+          <span class="studio-name">CHUAYKIT CREATION</span>
+          <h1>Contact</h1>
+        </div>
+        <p class="intro">We design interiors, buildings and building systems, and prepare cost estimates and bills of quantities (BOQ) for your project.</p>
+        <p class="contact-hint">Choose a contact option to get in touch.</p>
+        <ul class="contact-links" aria-label="Contact channels">
+          <li class="contact-row phone">
+            <div class="contact-details">
+              <span class="contact-row-icon" aria-hidden="true">
+                <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </span>
+              <span class="contact-row-label">Call Us</span>
+              <span id="phoneNumber" class="contact-row-value">083-101-7805</span>
+            </div>
+            <a class="contact-action" href="tel:0831017805" aria-describedby="phoneNumber">Call now</a>
+            <div class="contact-options">
+              <button type="button" data-copy="phoneNumber" hidden>Copy number</button>
+            </div>
+          </li>
+          <li class="contact-row line">
+            <div class="contact-details">
+              <span class="contact-row-icon" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd">
+                  <path d="M12 3C6.48 3 2 6.58 2 11c0 3.96 3.55 7.27 8.34 7.89.32.07.76.22.87.5.1.26.07.66.03.92l-.14.86c-.04.26-.2 1.01.89.55 1.09-.46 5.89-3.47 8.03-5.94C21.46 14.2 22 12.66 22 11c0-4.42-4.48-8-10-8zm-3.6 10.4H6.5a.5.5 0 0 1-.5-.5V8.7a.5.5 0 0 1 1 0v3.7h1.4a.5.5 0 0 1 0 1zm2 0a.5.5 0 0 1-1 0V8.7a.5.5 0 0 1 1 0v4.7zm4.3 0a.5.5 0 0 1-.4-.2l-2-2.7v2.4a.5.5 0 0 1-1 0V8.7a.5.5 0 0 1 .9-.3l2 2.7V8.7a.5.5 0 0 1 1 0v4.7a.5.5 0 0 1-.5.5zm3.3-3.7h-1.5v.8H18a.5.5 0 0 1 0 1h-1.5v.9H18a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5V8.7a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1z"/>
+                </svg>
+              </span>
+              <span class="contact-row-label">LINE</span>
+              <span class="contact-row-value">083-101-7805</span>
+            </div>
+            <a class="contact-action" id="lineLink" href="https://line.me/ti/p/~0831017805">Chat on LINE</a>
+            <div class="contact-options">
+              <button type="button" id="showLineQr" aria-haspopup="dialog" aria-controls="lineQr" hidden>Show QR code</button>
+            </div>
+          </li>
+          <li class="contact-row email">
+            <div class="contact-details">
+              <span class="contact-row-icon" aria-hidden="true">
+                <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="1" y="4" width="22" height="16" rx="2.5"/>
+                  <path d="M1 6.5 12 14 23 6.5" fill="none" stroke="var(--channel-color)" stroke-width="1.7" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="contact-row-label">Email</span>
+              <span class="contact-row-value" id="emailAddress">chuaykit.creation@<wbr>gmail.com</span>
+            </div>
+            <a class="contact-action" id="emailLink" href="mailto:chuaykit.creation@gmail.com?subject=Interior%20design%20inquiry" aria-describedby="emailAddress">Send email</a>
+            <div class="contact-options">
+              <button type="button" data-copy="emailAddress" hidden>Copy email</button>
+              <a class="gmail" id="gmailLink" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=chuaykit.creation%40gmail.com&amp;su=Interior%20design%20inquiry" target="_blank" rel="noopener noreferrer">Write in Gmail</a>
+            </div>
+          </li>
+        </ul>
+        <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+        <div class="office">
+          <address>
+            <strong>CHUAYKIT CREATION CO., LTD. (Head Office)</strong>
+            <span>4/52 Moo 7, Sangkha Pracha Rd., Lam Phak Chi,</span><br>
+            <span>Nong Chok, Bangkok 10530, Thailand</span>
+          </address>
+          <div class="office-hours">
+            <strong>Business Hours</strong>
+            <span>09:00 – 18:00</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-photo">
+        <img src="images/P009/cover.jpg" width="2052" height="1545" alt="" fetchpriority="high">
+      </div>
+    </div>
+  </main>
+
+  <footer class="page-end">
+    <div class="container">
+      <span>© 2026 CHUAYKIT CREATION Co., Ltd. All rights reserved.</span>
+      <div class="policy-links">
+        <button type="button" data-policy="privacy">Privacy Policy</button>
+        <button type="button" data-policy="terms">Terms of Use</button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="line-qr" id="lineQr" aria-labelledby="lineQrTitle" aria-describedby="lineQrHelp" closedby="any">
+    <h2 id="lineQrTitle">Add us on LINE</h2>
+    <!-- Regenerate line-qr.png from #lineLink whenever the LINE invitation changes. -->
+    <img src="line-qr.png" width="259" height="259" alt="QR code to add us on LINE">
+    <p id="lineQrHelp">Scan the QR code with your phone and tap Add to start chatting.</p>
+    <form method="dialog">
+      <button type="submit">Close</button>
+    </form>
+  </dialog>
+
+  <dialog id="policy" aria-labelledby="policyHeading">
+    <form method="dialog">
+      <button class="policy-close" aria-label="Close policy dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+    </form>
+    <h2 id="policyHeading"></h2>
+    <div id="policyText"></div>
+  </dialog>
+
+  <script src="i18n.js?v=5"></script>
+  <script src="site.js?v=5"></script>
+  <script>
+    const lineQr = document.getElementById('lineQr');
+    const showLineQr = document.getElementById('showLineQr');
+    showLineQr.addEventListener('click', () => lineQr.showModal());
+    showLineQr.hidden = false;
+
+    const copyStatus = document.getElementById('copyStatus');
+    const copyButtons = document.querySelectorAll('[data-copy]');
+    let copyTimer;
+
+    function resetCopyFeedback() {
+      clearTimeout(copyTimer);
+      copyStatus.textContent = '';
+      copyButtons.forEach(button => {
+        button.textContent = button.dataset.original;
+      });
+    }
+
+    copyButtons.forEach(button => {
+      button.hidden = false;
+      button.dataset.original = button.textContent;
+      button.addEventListener('click', async () => {
+        resetCopyFeedback();
+        const field = document.getElementById(button.dataset.copy);
+        const value = field.textContent.trim();
+        try {
+          await navigator.clipboard.writeText(value);
+        } catch {
+          // Keep the text selected for manual copying if the browser blocks clipboard access.
+          const selection = window.getSelection();
+          selection.selectAllChildren(field);
+          let copied = false;
+          try { copied = document.execCommand('copy'); } catch {}
+          if (!copied) {
+            copyStatus.textContent = 'Text selected. Choose Copy, or press Ctrl+C on Windows or ⌘+C on Mac.';
+            copyTimer = setTimeout(resetCopyFeedback, 10000);
+            return;
+          }
+          selection.removeAllRanges();
+        }
+        const message = 'Copied';
+        button.textContent = '✓ ' + message;
+        copyStatus.textContent = message + ' ' + value;
+        copyTimer = setTimeout(resetCopyFeedback, 3000);
+      });
+    });
+
+    if (window.I18N) {
+      const policy = document.getElementById('policy');
+      document.querySelectorAll('[data-policy]').forEach(button => {
+        button.addEventListener('click', () => {
+          const key = 'policy.' + button.dataset.policy;
+          document.getElementById('policyHeading').textContent = I18N.t(key + '.title');
+          document.getElementById('policyText').innerHTML = I18N.t(key + '.html');
+          policy.showModal();
+          policy.scrollTop = 0;
+        });
+      });
+    } else {
+      document.querySelector('.policy-links').remove();
+    }
+  </script>
+</body>
+</html>

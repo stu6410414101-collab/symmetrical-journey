@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Projects | CHUAYKIT CREATION</title>
+  <meta name="description" content="Explore the complete portfolio of residential, cafe, retail, office, and educational interior and architectural design projects by CHUAYKIT CREATION.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="archive.css?v=6">
+  <style>
+    body { min-height: 100vh; display: flex; flex-direction: column; }
+    input { font-family: inherit; }
+    .archive-hero {
+      display: grid;
+      align-content: center;
+      min-height: clamp(236px, 23vw, 370px);
+      padding-block: 42px;
+      padding-inline: var(--gutter);
+      color: var(--text-on-dark);
+      --shade: linear-gradient(90deg, rgba(7, 19, 32, 0.88) 0%, rgba(11, 25, 44, 0.68) 44%, rgba(11, 25, 44, 0.14) 84%);
+      background:
+        var(--shade),
+        url("images/P004/1.jpg") center 71% / cover no-repeat var(--navy-dark);
+    }
+    .archive-kicker {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: clamp(12px, 1.2vw, 20px);
+      font: 600 clamp(10.5px, .9vw, 13px)/1.5 var(--font-heading);
+      letter-spacing: 0.24em;
+      color: var(--accent-light);
+    }
+    .archive-kicker::before {
+      content: "";
+      width: clamp(32px, 4vw, 64px);
+      border-top: 2px solid currentColor;
+    }
+    .archive-title {
+      font: 600 clamp(40px, 5.2vw, 80px)/1.22 var(--font-body);
+      letter-spacing: -0.025em;
+      color: inherit;
+    }
+    .archive-title span:last-child { font-weight: 300; color: rgba(248, 250, 252, 0.86); }
+    @media (max-width: 640px) {
+      .archive-hero {
+        min-height: 204px;
+        --shade: linear-gradient(90deg, rgba(7, 19, 32, 0.86), rgba(11, 25, 44, 0.62) 78%, rgba(11, 25, 44, 0.34));
+      }
+      .archive-kicker { gap: 10px; font-size: 10px; letter-spacing: .17em; }
+      .archive-title { font-size: min(10.2vw, 52px); }
+    }
+
+    .load-more:not([hidden]) {
+      display: block;
+      margin: 38px auto 0;
+      padding: 12px 30px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border-dark);
+      background: var(--navy-mid);
+      color: var(--text-on-dark);
+      font: 500 15px/1.2 var(--font-heading);
+      box-shadow: var(--shadow-sm);
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .load-more:hover {
+      background: var(--accent-blue);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+    /* Project gallery */
+    main {
+      --gallery-gap: clamp(8px, 1vw, 18px);
+      --gutter: max(6.25%, (100% - 1400px) / 2);
+      margin-top: var(--nav-height);
+      padding-bottom: min(9vw, 144px);
+      background: var(--navy-dark);
+      color: var(--text-on-dark);
+      flex: 1;
+    }
+    .projects-list { margin-top: clamp(22px, 2.4vw, 38px); }
+    .projects-grid, .modal-gallery-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--gallery-gap);
+    }
+    .projects-grid { margin: var(--gallery-gap) var(--gallery-gap) 0; }
+    .photo-row {
+      display: flex;
+      justify-content: center;
+      gap: var(--gallery-gap);
+    }
+    .photo-row > * {
+      min-width: 0;
+      flex: var(--ratio, 1.78) 1 0;
+    }
+    .photo-row > :only-child { flex-grow: 1; max-width: min(100%, 800px); }
+    .photo-row img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: auto 16 / 9;
+      object-fit: contain;
+    }
+    .project-card {
+      display: block;
+      position: relative;
+      overflow: hidden;
+      background: var(--navy-mid);
+      scroll-margin: 14px 0;
+      isolation: isolate;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow var(--transition);
+    }
+    .project-card img { max-height: 78dvh; }
+    .project-info {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      color: var(--text-on-dark);
+      padding: 20px;
+      background: linear-gradient(180deg, rgba(7, 19, 32, 0.04) 30%, rgba(7, 19, 32, 0.86) 100%);
+      text-shadow: 0 1px 10px rgba(7, 19, 32, 0.5);
+      opacity: 0;
+      transition: opacity 0.3s var(--ease);
+      font-size: clamp(13px, 1vw, 15px);
+      line-height: 1.5;
+    }
+    .project-info::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: var(--accent-light);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.36s var(--ease);
+    }
+    .project-info strong { font-size: clamp(17.5px, 1.3vw, 21px); font-weight: 600; color: inherit; }
+    .project-info span { color: var(--text-on-dark-muted); font-size: 13.5px; }
+    .project-card:is(:hover, :focus-visible) { box-shadow: var(--shadow-md); }
+    .project-card:is(:hover, :focus-visible) .project-info { opacity: 1; }
+    .project-card:is(:hover, :focus-visible) .project-info::after { transform: scaleX(1); }
+    .modal-backdrop:not(.open), .lightbox:not(.open) { visibility: hidden; }
+    @media (hover: none), (max-width: 640px) {
+      .project-info {
+        opacity: 1;
+        position: static;
+        padding: 10px 14px 14px;
+        background: none;
+        overflow-wrap: anywhere;
+      }
+      .project-info::after { display: none; }
+    }
+    @media (max-width: 640px) {
+      main { --gutter: 5%; padding-bottom: 60px; }
+      .projects-grid .photo-row { display: grid; grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+
+    /* ================= MODAL & LIGHTBOX (Unified with index.html) ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 19, 32, 0.8);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s var(--ease);
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      max-height: 90vh;
+      max-height: 90dvh;
+      background: var(--bg-white);
+      border-radius: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(16px);
+      transition: transform 0.3s var(--ease);
+    }
+
+    .modal-backdrop.open .modal-dialog {
+      transform: translateY(0);
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 16px;
+      float: right;
+      margin: 16px 16px -58px 0;
+      z-index: 10;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      color: var(--navy-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .modal-close:hover {
+      background: var(--navy-dark);
+      border-color: var(--navy-dark);
+      color: var(--text-on-dark);
+    }
+
+    .modal-cover {
+      width: 100%;
+      background: var(--navy-deep);
+      overflow: hidden;
+      cursor: zoom-in;
+      position: relative;
+    }
+
+    .modal-cover img {
+      width: 100%;
+      height: auto;
+      max-height: 65dvh;
+      object-fit: contain;
+    }
+
+    .modal-zoom-hint {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      padding: 6px 14px;
+      border-radius: var(--radius-xs);
+      background: rgba(7, 19, 32, 0.78);
+      border: 1px solid var(--border-dark);
+      color: var(--text-on-dark);
+      font-size: 12.5px;
+      font-family: var(--font-heading);
+      pointer-events: none;
+      backdrop-filter: blur(6px);
+    }
+
+    .modal-body {
+      padding: clamp(22px, 3vw, 40px);
+    }
+
+    .modal-cat {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent-blue);
+      font-family: var(--font-heading);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .modal-cat::before {
+      content: "";
+      width: 20px;
+      height: 2px;
+      background: currentColor;
+    }
+
+    .modal-title {
+      font-size: clamp(23px, 3vw, 34px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--navy-dark);
+      margin-bottom: 0;
+    }
+
+    .modal-meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 40px;
+      margin: 22px 0 26px;
+      padding: 16px 0;
+      border-block: 1px solid var(--border);
+    }
+
+    .modal-meta-item span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-subtle);
+      margin-bottom: 2px;
+    }
+
+    .modal-meta-item strong {
+      font-family: var(--font-heading);
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--navy-dark);
+    }
+
+    .modal-concept-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--navy-dark);
+      margin-bottom: 10px;
+    }
+
+    .modal-concept {
+      color: var(--text-muted);
+      font-size: 15.5px;
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    .modal-gallery-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--navy-dark);
+      margin-bottom: 12px;
+    }
+
+    .modal-gallery-grid { --gallery-gap: 10px; }
+
+    .gallery-thumb {
+      overflow: hidden;
+      background: var(--bg-white);
+      cursor: zoom-in;
+    }
+
+    .gallery-thumb img { max-height: 48dvh; }
+    .gallery-thumb:hover { outline: 2px solid var(--accent-blue); }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: var(--navy-deep);
+      z-index: 1200;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s var(--ease);
+      touch-action: pan-y;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-top {
+      padding: 12px var(--page-inset);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-on-dark);
+      z-index: 5;
+    }
+
+    .lightbox-counter {
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-on-dark-muted);
+    }
+
+    .lightbox-close {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(248, 250, 252, 0.12);
+      border: 1px solid rgba(248, 250, 252, 0.24);
+      color: var(--text-on-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .lightbox-close:hover {
+      background: var(--bg-white);
+      border-color: var(--bg-white);
+      color: var(--navy-dark);
+    }
+
+    .lightbox-stage {
+      position: relative;
+      width: 100%;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 11px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(248, 250, 252, 0.12);
+      border: 1px solid rgba(248, 250, 252, 0.24);
+      color: var(--text-on-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+      z-index: 5;
+    }
+
+    .lightbox-nav:hover {
+      background: var(--bg-white);
+      border-color: var(--bg-white);
+      color: var(--navy-dark);
+    }
+
+    .lightbox-nav.prev { right: calc(50% + 6px); }
+    .lightbox-nav.next { left: calc(50% + 6px); }
+
+    .lightbox-caption {
+      margin: 0 auto;
+      padding: 12px 16px 16px;
+      color: var(--text-on-dark);
+      font-size: 14.5px;
+      text-align: center;
+      max-width: 720px;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 768px) {
+      .modal-backdrop { padding: 10px; }
+      .modal-body { padding: 24px 20px; }
+      .modal-meta-grid { gap: 10px 22px; }
+    }
+  </style>
+</head>
+<body data-page="works">
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="CHUAYKIT CREATION Home">
+        <img src="LOGO07.png" width="818" height="729" alt="CHUAYKIT CREATION logo" class="brand-logo" onerror="this.hidden = true">
+        <div class="brand-text">
+          <span class="brand-name">CHUAYKIT CREATION</span>
+          <span class="brand-tagline">INTERIOR &amp; ARCHITECTURE</span>
+        </div>
+      </a>
+
+      <div class="nav-right">
+        <nav aria-label="Main navigation">
+          <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html" class="nav-link" data-section="home">Home</a></li>
+            <li><a href="about.html" class="nav-link" data-section="about">About</a></li>
+            <li><a href="#work" class="nav-link active" aria-current="page" data-section="work">Projects</a></li>
+            <li><a href="contact.html" class="nav-link" data-section="contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button class="hamburger" id="hamburgerBtn" aria-controls="navMenu" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="work">
+    <header class="archive-hero">
+      <p class="archive-kicker" lang="en">INTERIOR DESIGN PORTFOLIO</p>
+      <h1 class="archive-title"><span>Our</span><span> Projects</span></h1>
+    </header>
+    <section class="archive-tools" aria-label="Search and filter projects">
+      <div class="tool-row">
+        <div class="filter-buttons">
+          <span class="tool-label">Filter by</span>
+          <button type="button" data-filter="category">Type</button>
+          <button type="button" data-filter="year">Year</button>
+          <button type="button" data-filter="size">Area</button>
+          <button type="button" data-filter="location">Location</button>
+        </div>
+        <div class="view-buttons">
+          <button type="button" data-filter="search" aria-label="Search projects">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="8"/><path d="m16.5 16.5 5 5"/>
+            </svg>
+          </button>
+          <span class="tool-label">View</span>
+          <button type="button" data-view="list" aria-label="List view"><img src="assets-works/list.svg" width="22" height="22" alt=""></button>
+          <button type="button" data-view="grid" aria-label="Grid view"><img src="assets-works/grid.svg" width="22" height="22" alt=""></button>
+        </div>
+      </div>
+      <div id="filterPanels">
+        <div id="panel-search" class="filter-panel" hidden>
+          <input type="search" id="searchInput" aria-controls="projectsGrid" aria-label="Search projects" placeholder="Search by project name, location, year, or category...">
+          <button type="button" id="searchClear" aria-label="Clear search" hidden>×</button>
+        </div>
+      </div>
+      <div class="filter-summary" id="filterSummary" hidden>
+        <div class="filter-chips" id="filterValues"></div>
+        <div class="summary-actions">
+          <span class="result-count" id="resultCount"></span>
+          <button type="button" id="resetFilters">Clear filters</button>
+        </div>
+      </div>
+    </section>
+    <p class="search-status" id="searchStatus" role="status">Loading projects...</p>
+
+    <div class="projects-grid" id="projectsGrid"></div>
+    <button class="load-more" type="button" id="loadMore" hidden>Show more projects</button>
+    <noscript>Please enable JavaScript to view projects.</noscript>
+  </main>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="projectModalClose" aria-label="Close project details">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="modal-cover" id="modalCoverWrap" role="button" tabindex="0" aria-label="Click to view full-size cover image">
+        <img id="modalCoverImg" src="" alt="">
+        <span class="modal-zoom-hint">Click to enlarge</span>
+      </div>
+      <div class="modal-body">
+        <span class="modal-cat" id="modalCategory"></span>
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <div class="modal-meta-grid">
+          <div class="modal-meta-item">
+            <span>Location</span>
+            <strong id="modalLocation"></strong>
+          </div>
+          <div class="modal-meta-item">
+            <span>Year</span>
+            <strong id="modalYear"></strong>
+          </div>
+          <div class="modal-meta-item">
+            <span>Area</span>
+            <strong id="modalArea"></strong>
+          </div>
+        </div>
+        <h4 class="modal-concept-title">Design Concept</h4>
+        <p class="modal-concept" id="modalConcept"></p>
+        <div id="modalGallerySection">
+          <h4 class="modal-gallery-title">Gallery</h4>
+          <div class="modal-gallery-grid" id="modalGalleryGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full-size image viewer">
+    <div class="lightbox-top">
+      <span class="lightbox-counter" id="lightboxCounter">1 / 1</span>
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close full-size image">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <button type="button" class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous image">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div class="lightbox-stage">
+      <img id="lightboxImg" src="" alt="">
+    </div>
+    <button type="button" class="lightbox-nav next" id="lightboxNext" aria-label="Next image">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+
+  <script src="projects-data.js?v=1"></script>
+  <script src="i18n.js?v=5"></script>
+  <script src="site.js?v=5"></script>
+  <script src="archive.js?v=6"></script>
+  <script>
+    /* ================= FALLBACK SVG ================= */
+    function makeFallbackSVG(label) {
+      const safeLabel = String(label || 'CHUAYKIT CREATION').replace(/[<>&"']/g, '');
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0B192C"/>
+              <stop offset="100%" stop-color="#1B365D"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="500" fill="url(#bg)"/>
+          <circle cx="400" cy="215" r="56" fill="none" stroke="#38BDF8" stroke-width="4" opacity="0.5"/>
+          <path d="M368 232 L400 185 L432 232 Z" fill="none" stroke="#FFFFFF" stroke-width="3.5" opacity="0.85"/>
+          <text x="400" y="315" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="22" font-weight="600">${safeLabel}</text>
+          <text x="400" y="346" text-anchor="middle" fill="#CBD5E1" font-family="sans-serif" font-size="14">${I18N.t('fallback.sub')}</text>
+        </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function applyImageFallback(img, label) {
+      if (label !== undefined) {
+        img.dataset.fallback = label;
+      }
+      img.onerror = function onErr() {
+        if (img.dataset.fallbackApplied) return;
+        img.dataset.fallbackApplied = '1';
+        img.src = makeFallbackSVG(img.dataset.fallback || img.alt);
+      };
+    }
+
+    const projectBase = new URL('./', document.baseURI);
+    const photoURL = path => new URL(path, projectBase).href;
+    // Lead with one project each from office, education and architecture.
+    const opening = ['P009', 'P010', 'P027'];
+    const priority = p => opening.includes(p.id) ? opening.indexOf(p.id) : (p.featured ? 3 : 4);
+    function areaGroup(area) {
+      const sqm = parseFloat(String(area).replaceAll(',', ''));
+      if (!Number.isFinite(sqm)) return '';
+      return sqm < 100 ? 'small' : sqm < 200 ? 'medium' : 'large';
+    }
+    const projects = PROJECTS_DATA.map(p => ({
+      size: areaGroup(p.areaEn || p.area),
+      ...p, cover: photoURL(p.cover),
+      gallery: (p.gallery || []).map(item => ({ ...item, src: photoURL(item.src) }))
+    })).sort((a,b) => priority(a) - priority(b));
+    function createCard(p, index, list = false) {
+      const card = document.createElement('a');
+      card.className = list ? 'project-row' : 'project-card';
+      card.href = '#' + p.id;
+      card.setAttribute('aria-haspopup', 'dialog');
+      const image = new Image();
+      image.alt = '';
+      image.loading = index < 3 ? 'eager' : 'lazy';
+      const projectTitle = I18N.localizeField(p, 'title');
+      applyImageFallback(image, projectTitle);
+      image.src = p.cover;
+      const title = document.createElement('strong');
+      title.textContent = projectTitle;
+      const place = I18N.localizeField(p, 'location');
+      if (list) {
+        card.append(image, title);
+        for (const value of [place, I18N.localizeField(p, 'area'), p.year]) {
+          const field = document.createElement('span');
+          field.textContent = value;
+          card.append(field);
+        }
+      } else {
+        const caption = document.createElement('span');
+        caption.className = 'project-info';
+        const meta = document.createElement('span');
+        meta.textContent = [I18N.localizeCategory(p.category), place].filter(Boolean).join(' | ');
+        caption.append(title, meta);
+        card.append(image, caption);
+      }
+      card.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        history.pushState({ fromGrid: true }, '', card.href);
+        openProjectModal(p);
+      });
+      return card;
+    }
+
+    // Sharing a row in proportion to width / height gives every image the same height.
+    function photoRows(grid, breakpoint) {
+      const compact = matchMedia('(max-width: ' + breakpoint + 'px)');
+      function append(item) {
+        let row = grid.lastElementChild;
+        if (!row || row.childElementCount >= (compact.matches ? 2 : 3)) {
+          row = document.createElement('div');
+          row.className = 'photo-row';
+          grid.append(row);
+        }
+        row.append(item);
+      }
+      compact.addEventListener('change', () => {
+        const items = grid.querySelectorAll('.photo-row > *');
+        if (!items.length) return;
+        grid.replaceChildren();
+        items.forEach(append);
+      });
+      return item => {
+        const image = item.querySelector('img');
+        function sizePhoto() {
+          if (image.naturalHeight) item.style.setProperty('--ratio', image.naturalWidth / image.naturalHeight);
+        }
+        image.addEventListener('load', sizePhoto);
+        if (image.complete) sizePhoto();
+        append(item);
+      };
+    }
+
+    initArchive(projects, createCard, photoRows(document.getElementById('projectsGrid'), 960));
+
+    /* ================= PROJECT MODAL & LIGHTBOX ================= */
+    const projectModal = document.getElementById('projectModal');
+    const projectModalClose = document.getElementById('projectModalClose');
+    const modalCoverImg = document.getElementById('modalCoverImg');
+    const modalCoverWrap = document.getElementById('modalCoverWrap');
+    const modalGallerySection = document.getElementById('modalGallerySection');
+    const modalGalleryGrid = document.getElementById('modalGalleryGrid');
+    const appendThumbnail = photoRows(modalGalleryGrid, 768);
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCounter = document.getElementById('lightboxCounter');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    let lightboxItems = [];
+    let lightboxIndex = 0;
+    let lastFocusedBeforeModal = null;
+    let lastFocusedBeforeLightbox = null;
+
+    function openProjectModal(project) {
+      if (!projectModal.classList.contains('open')) {
+        lastFocusedBeforeModal = document.activeElement;
+      }
+      const title = I18N.localizeField(project, 'title');
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalCategory').textContent = I18N.localizeCategory(project.category);
+      document.getElementById('modalLocation').textContent = I18N.localizeField(project, 'location');
+      document.getElementById('modalYear').textContent = project.year;
+      document.getElementById('modalArea').textContent = I18N.localizeField(project, 'area');
+      document.getElementById('modalConcept').textContent = I18N.localizeField(project, 'concept');
+
+      delete modalCoverImg.dataset.fallbackApplied;
+      applyImageFallback(modalCoverImg, title);
+      modalCoverImg.alt = title;
+      modalCoverImg.src = project.cover;
+
+      lightboxItems = [{ src: project.cover, caption: title + I18N.t('modal.coverSuffix') }];
+      const gallery = Array.isArray(project.gallery) ? project.gallery : [];
+      gallery.forEach(item => {
+        lightboxItems.push({ src: item.src, caption: I18N.localizeCaption(item, project) || title });
+      });
+
+      modalCoverWrap.onclick = () => openLightbox(0);
+      modalCoverWrap.onkeydown = e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(0);
+        }
+      };
+
+      modalGalleryGrid.innerHTML = '';
+      if (gallery.length > 0) {
+        modalGallerySection.style.display = 'block';
+        gallery.forEach((item, idx) => {
+          const thumb = document.createElement('div');
+          thumb.className = 'gallery-thumb';
+          thumb.tabIndex = 0;
+          thumb.setAttribute('role', 'button');
+          const caption = lightboxItems[idx + 1].caption;
+          thumb.setAttribute('aria-label', I18N.t('modal.galleryAria', { caption }));
+          const tImg = document.createElement('img');
+          applyImageFallback(tImg, caption);
+          tImg.alt = caption;
+          tImg.loading = 'lazy';
+          tImg.src = item.src;
+          thumb.appendChild(tImg);
+          thumb.addEventListener('click', () => openLightbox(idx + 1));
+          thumb.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openLightbox(idx + 1);
+            }
+          });
+          appendThumbnail(thumb);
+        });
+      } else {
+        modalGallerySection.style.display = 'none';
+      }
+
+      projectModal.querySelector('.modal-dialog').scrollTop = 0;
+      projectModal.classList.add('open');
+      syncBodyScrollLock();
+      projectModalClose.focus();
+    }
+
+    function closeProjectModal() {
+      if (history.state?.fromGrid) {
+        history.back();
+      } else {
+        history.replaceState(null, '', location.pathname + location.search);
+        dismissProject();
+      }
+    }
+
+    function dismissProject() {
+      projectModal.classList.remove('open');
+      syncBodyScrollLock();
+      if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
+        lastFocusedBeforeModal.focus({ preventScroll: true });
+      }
+      lastFocusedBeforeModal = null;
+    }
+
+    projectModalClose.addEventListener('click', closeProjectModal);
+    projectModal.addEventListener('click', e => {
+      if (e.target === projectModal) closeProjectModal();
+    });
+
+    function openLightbox(index) {
+      if (!lightboxItems.length) return;
+      const wasClosed = !lightbox.classList.contains('open');
+      if (wasClosed) {
+        lastFocusedBeforeLightbox = document.activeElement;
+      }
+      lightboxIndex = (index + lightboxItems.length) % lightboxItems.length;
+      updateLightboxView();
+      lightbox.classList.add('open');
+      syncBodyScrollLock();
+      if (wasClosed) {
+        document.getElementById('lightboxClose').focus();
+      }
+    }
+
+    function updateLightboxView() {
+      const item = lightboxItems[lightboxIndex];
+      delete lightboxImg.dataset.fallbackApplied;
+      applyImageFallback(lightboxImg, item.caption || 'CHUAYKIT CREATION');
+      lightboxImg.alt = item.caption || '';
+      lightboxImg.src = item.src;
+      lightboxCounter.textContent = `${lightboxIndex + 1} / ${lightboxItems.length}`;
+      lightboxCaption.textContent = item.caption || '';
+      const showNav = lightboxItems.length > 1;
+      document.getElementById('lightboxPrev').style.display = showNav ? 'flex' : 'none';
+      document.getElementById('lightboxNext').style.display = showNav ? 'flex' : 'none';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      syncBodyScrollLock();
+      if (lastFocusedBeforeLightbox && typeof lastFocusedBeforeLightbox.focus === 'function') {
+        lastFocusedBeforeLightbox.focus({ preventScroll: true });
+      }
+      lastFocusedBeforeLightbox = null;
+    }
+
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+    document.getElementById('lightboxPrev').addEventListener('click', () => openLightbox(lightboxIndex - 1));
+    document.getElementById('lightboxNext').addEventListener('click', () => openLightbox(lightboxIndex + 1));
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    let lbTouchStartX = 0;
+    lightbox.addEventListener('touchstart', e => {
+      lbTouchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    lightbox.addEventListener('touchend', e => {
+      const diff = e.changedTouches[0].screenX - lbTouchStartX;
+      if (Math.abs(diff) > 50 && lightboxItems.length > 1) {
+        openLightbox(lightboxIndex + (diff < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+
+    function syncBodyScrollLock() {
+      const hasOpenOverlay =
+        lightbox.classList.contains('open') || projectModal.classList.contains('open');
+      for (const element of document.querySelectorAll('body > header, body > main')) {
+        element.inert = hasOpenOverlay;
+      }
+      projectModal.inert = lightbox.classList.contains('open');
+      document.body.style.overflow = hasOpenOverlay ? 'hidden' : '';
+    }
+
+    function syncProjectLink() {
+      const project = projects.find(p => p.id === location.hash.slice(1));
+      if (lightbox.classList.contains('open')) closeLightbox();
+      if (project) openProjectModal(project);
+      else if (projectModal.classList.contains('open')) dismissProject();
+    }
+    window.addEventListener('popstate', syncProjectLink);
+    syncProjectLink();
+
+    /* ================= KEYBOARD CONTROLS ================= */
+    document.addEventListener('keydown', e => {
+      if (lightbox.classList.contains('open')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft' && lightboxItems.length > 1) openLightbox(lightboxIndex - 1);
+        if (e.key === 'ArrowRight' && lightboxItems.length > 1) openLightbox(lightboxIndex + 1);
+        return;
+      }
+      if (e.key === 'Escape') {
+        if (projectModal.classList.contains('open')) closeProjectModal();
+      }
+    });
+  </script>
+</body>
+</html>
